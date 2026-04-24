@@ -1,18 +1,22 @@
 #!/bin/bash
 
 # Change dates of local (unpushed) commits to random times within a range.
-# Usage: ./change-commit-dates.sh "2026-04-10 09:00:00" "2026-04-14 18:00:00"
+# Usage: ./change-commit-dates.sh "2026-04-10 09:00:00" "2026-04-14 18:00:00" [repo_path]
 
 set -euo pipefail
 
-if [ $# -ne 2 ]; then
-    echo "Usage: $0 <start_datetime> <end_datetime>"
+if [ $# -lt 2 ] || [ $# -gt 3 ]; then
+    echo "Usage: $0 <start_datetime> <end_datetime> [repo_path]"
     echo "Example: $0 \"2026-04-10 09:00:00\" \"2026-04-14 18:00:00\""
+    echo "Example: $0 \"2026-04-10 09:00:00\" \"2026-04-14 18:00:00\" /path/to/repo"
     exit 1
 fi
 
 START_DATE="$1"
 END_DATE="$2"
+REPO_PATH="${3:-.}"
+
+cd "$REPO_PATH" || { echo "Cannot cd into: $REPO_PATH"; exit 1; }
 
 START_TS=$(date -d "$START_DATE" +%s 2>/dev/null) || { echo "Invalid start date: $START_DATE"; exit 1; }
 END_TS=$(date -d "$END_DATE" +%s 2>/dev/null) || { echo "Invalid end date: $END_DATE"; exit 1; }
