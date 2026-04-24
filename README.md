@@ -13,7 +13,7 @@ Useful when you've made a burst of commits and want them to look like they were 
 ## Usage
 
 ```bash
-./change-commit-dates.sh [options] <start_datetime> <end_datetime>
+./redate-commits.sh [options] <start_datetime> <end_datetime>
 ```
 
 **Arguments**
@@ -31,19 +31,19 @@ Useful when you've made a burst of commits and want them to look like they were 
 Rewrite commits in the current repo with default settings:
 
 ```bash
-./change-commit-dates.sh "2026-04-10 09:00:00" "2026-04-14 18:00:00"
+./redate-commits.sh "2026-04-10 09:00:00" "2026-04-14 18:00:00"
 ```
 
 Rewrite commits in another repo, 30-minute minimum gap:
 
 ```bash
-./change-commit-dates.sh -r /path/to/other/repo -g 30 "2026-04-10 09:00:00" "2026-04-14 18:00:00"
+./redate-commits.sh -r /path/to/other/repo -g 30 "2026-04-10 09:00:00" "2026-04-14 18:00:00"
 ```
 
 Long-flag equivalent:
 
 ```bash
-./change-commit-dates.sh --repo-path /path/to/other/repo --min-gap 30 "2026-04-10 09:00:00" "2026-04-14 18:00:00"
+./redate-commits.sh --repo-path /path/to/other/repo --min-gap 30 "2026-04-10 09:00:00" "2026-04-14 18:00:00"
 ```
 
 ## What it does
